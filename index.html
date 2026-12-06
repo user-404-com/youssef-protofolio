@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Youssef Mohammed Elsayed | Systems Architect & Creator of Unusual OS</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        display: ['Space Grotesk', 'Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cosmic: {
+                            950: '#04060e',
+                            900: '#090d1f',
+                            800: '#101733',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 14s ease-in-out infinite',
+                        'float-medium': 'float 10s ease-in-out infinite reverse',
+                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+                        'spin-slow': 'spin 24s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translate3d(0px, 0px, 0) scale(1)' },
+                            '33%': { transform: 'translate3d(30px, -40px, 0) scale(1.06)' },
+                            '66%': { transform: 'translate3d(-25px, 25px, 0) scale(0.96)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --glass-bg: rgba(16, 23, 48, 0.48);
+            --glass-bg-hover: rgba(24, 34, 68, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-highlight: rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            background-color: #04060e;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        /* Dreamy Aurora & Cosmic Grid Background */
+        .dream-grid {
+            background-size: 56px 56px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 50%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 50%, transparent 100%);
+        }
+
+        /* Core Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(15, 23, 42, 0.52) 100%);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 20px 50px -15px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.35s ease, 
+                        box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(167, 139, 250, 0.42);
+            box-shadow: 
+                0 28px 65px -12px rgba(79, 70, 229, 0.28),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .glass-window {
+            background: linear-gradient(165deg, rgba(17, 24, 52, 0.78) 0%, rgba(7, 10, 24, 0.88) 100%);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(196, 181, 253, 0.24);
+            box-shadow: 
+                0 30px 90px -15px rgba(56, 189, 248, 0.22),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* Gradient Text Shimmer */
+        .aurora-text {
+            background: linear-gradient(120deg, #f8fafc 0%, #c4b5fd 35%, #67e8f9 70%, #f0abfc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Editorial Fluid Typography Scale (~1.25 Modular Ratio) */
+        .hero-display-title {
+            font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+        }
+
+        .section-heading-h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            line-height: 1.4;
+        }
+
+        .section-lead {
+            font-size: clamp(1rem, 1.1vw, 1.08rem);
+            line-height: 1.65;
+            max-width: 60ch;
+        }
+
+        .card-title-h3 {
+            font-size: clamp(1.15rem, 1.4vw, 1.3rem);
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .card-body-copy {
+            font-size: 0.94rem;
+            line-height: 1.62;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04060e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.6);
+        }
+
+        /* RTL Typography Adjustments */
+        [dir="rtl"] body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+        [dir="rtl"] .font-display {
+            font-family: 'Cairo', 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-500/30 selection:text-cyan-200">
+
+    <!-- Ethereal Aurora & Floating Orbs Canvas -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <!-- Deep Space Base -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#111936_0%,_#050712_60%,_#03040a_100%)]"></div>
+        <!-- Subtle Grid -->
+        <div class="absolute inset-0 dream-grid"></div>
+        
+        <!-- Floating Gradient Orbs -->
+        <div class="absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full bg-violet-600/25 blur-[125px] animate-float-slow"></div>
+        <div class="absolute top-[22%] -right-28 w-[32rem] h-[32rem] rounded-full bg-cyan-500/20 blur-[120px] animate-float-medium"></div>
+        <div class="absolute top-[55%] left-[12%] w-[28rem] h-[28rem] rounded-full bg-fuchsia-600/15 blur-[130px] animate-float-slow"></div>
+        <div class="absolute -bottom-32 right-[18%] w-[36rem] h-[36rem] rounded-full bg-indigo-600/25 blur-[135px] animate-pulse-glow"></div>
+
+        <!-- Interactive Cursor Spotlight Glow -->
+        <div id="cursor-glow" class="hidden md:block absolute w-[520px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[0.07] blur-[95px] transition-opacity duration-500"></div>
+    </div>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Floating Glass Navigation -->
+    <header class="sticky top-4 z-40 px-4 sm:px-6 lg:px-8">
+        <nav class="max-w-6xl mx-auto glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#top" class="flex items-center gap-3 group min-w-0">
+                <div class="relative w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-cyan-400 p-[1px] shadow-lg shadow-violet-500/25">
+                    <div class="w-full h-full rounded-[11px] bg-slate-950/90 flex items-center justify-center font-display font-bold text-transparent bg-clip-text bg-gradient-to-tr from-cyan-300 to-violet-300 text-sm tracking-tight group-hover:scale-105 transition-transform">
+                        YME
+                    </div>
+                </div>
+                <div class="leading-tight truncate">
+                    <span class="font-display font-bold text-white tracking-tight block text-sm sm:text-[0.95rem] truncate" data-i18n="nav_name">Youssef Mohammed Elsayed</span>
+                    <span class="text-[11px] text-cyan-300/85 font-mono tracking-wide block" data-i18n="nav_role">OS Architect</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-6 text-[0.875rem] font-medium text-slate-300">
+                <a href="#unusual-os" class="hover:text-cyan-300 transition-colors" data-i18n="nav_os">Unusual OS</a>
+                <a href="#systems" class="hover:text-cyan-300 transition-colors" data-i18n="nav_systems">Systems & Linux</a>
+                <a href="#apps" class="hover:text-cyan-300 transition-colors" data-i18n="nav_apps">150+ Apps</a>
+                <a href="#certificates" class="hover:text-cyan-300 transition-colors" data-i18n="nav_certs">Certifications</a>
+            </div>
+
+            <!-- Language Toggle & Contact CTA -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button id="lang-toggle" type="button" onclick="toggleLanguage()" class="glass-pill hover:bg-white/15 text-xs sm:text-[0.8125rem] font-medium px-3.5 py-2 rounded-xl flex items-center gap-2 text-cyan-200 transition-all cursor-pointer active:scale-95" title="Switch Language / تغيير اللغة">
+                    <i data-lucide="languages" class="w-4 h-4 text-violet-300"></i>
+                    <span id="lang-label">العربية</span>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-[0.8125rem] font-semibold bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="nav_connect">Connect</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 space-y-32">
+
+        <!-- ========================================================= -->
+        <!-- 1. HERO SECTION                                           -->
+        <!-- ========================================================= -->
+        <section class="relative pt-2 sm:pt-6">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Identity & Vision -->
+                <div class="lg:col-span-7 space-y-7">
+                    <!-- Status Pill -->
+                    <div class="inline-flex items-center gap-2.5 glass-pill px-4 py-2 rounded-full text-xs tracking-wide text-cyan-200">
+                        <span class="relative flex h-2.5 w-2.5 shrink-0">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        <span data-i18n="hero_badge">Creator of Unusual OS • Closed-Source AI-Native Architecture</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <div class="space-y-4">
+                        <h1 class="font-display font-bold">
+                            <span class="block text-slate-300/90 text-base sm:text-lg font-medium tracking-wide mb-2.5" data-i18n="hero_greeting">Hello, I'm</span>
+                            <span class="aurora-text hero-display-title block font-bold" data-i18n="hero_name">Youssef Mohammed Elsayed</span>
+                        </h1>
+                        <p class="text-[1.05rem] sm:text-[1.2rem] font-medium text-violet-200/95 leading-snug" data-i18n="hero_tagline">
+                            Systems Architect • OS Creator • AI-Powered Application Engineer
+                        </p>
+                        <p class="text-slate-300/90 text-[1rem] sm:text-[1.06rem] leading-[1.68] max-w-[62ch]" data-i18n="hero_desc">
+                            Engineering operating systems from bare metal to dream-like user experiences. Creator of <strong class="text-cyan-300 font-semibold">Unusual OS</strong>—a proprietary, high-security operating system powered by an ultra-fast offline AI core—alongside a custom Linux distribution and <strong class="text-violet-300 font-semibold">150+ shipped applications</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Quick Stat Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1">
+                        <div class="glass-card rounded-2xl p-4 text-center sm:text-start">
+                            <div class="font-display text-2xl sm:text-[1.65rem] font-bold text-cyan-300 leading-tight">2 OSes</div>
+                            <div class="text-[0.72rem] uppercase tracking-[0.08em] text-slate-300/80 mt-1.5 leading-snug" data-i18n="stat_os">Custom OS & Linux</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center sm:text-start">
+                            <div class="font-display text-2xl sm:text-[1.65rem] font-bold text-violet-300 leading-tight">15+</div>
+                            <div class="text-[0.72rem] uppercase tracking-[0.08em] text-slate-300/80 mt-1.5 leading-snug" data-i18n="stat_linux">Linux Distros</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center sm:text-start">
+                            <div class="font-display text-2xl sm:text-[1.65rem] font-bold text-fuchsia-300 leading-tight">150+</div>
+                            <div class="text-[0.72rem] uppercase tracking-[0.08em] text-slate-300/80 mt-1.5 leading-snug" data-i18n="stat_apps">Apps Shipped</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 text-center sm:text-start">
+                            <div class="font-display text-2xl sm:text-[1.65rem] font-bold text-emerald-300 leading-tight">EN / AR</div>
+                            <div class="text-[0.72rem] uppercase tracking-[0.08em] text-slate-300/80 mt-1.5 leading-snug" data-i18n="stat_lang">Bilingual Certified</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons: Copy Email & LinkedIn -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <button type="button" onclick="copyText('yousef.elbasha131@gmail.com', 'Email copied to clipboard!')" class="group relative inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-indigo-600/30 hover:shadow-cyan-500/35 transition-all cursor-pointer active:scale-95">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>yousef.elbasha131@gmail.com</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100"></i>
+                        </button>
+
+                        <a href="https://www.linkedin.com/in/youssef-mohammed-b59a45426" target="_blank" rel="noopener noreferrer" class="glass-card hover:bg-white/10 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-semibold text-sm text-slate-100 transition-all active:scale-95">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i>
+                            <span data-i18n="hero_linkedin">LinkedIn Profile</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dream Glass Holographic OS Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-window rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+                        <!-- Specular Top Edge -->
+                        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent"></div>
+                        
+                        <!-- Window Header -->
+                        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-cyan-300/90 tracking-wider">UNUSUAL_OS // KERNEL v4.0</span>
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/30">CLOSED-SOURCE</span>
+                        </div>
+
+                        <!-- Live Kernel & AI Telemetry -->
+                        <div class="py-5 space-y-3.5">
+                            <div class="flex items-center justify-between glass-pill rounded-2xl p-3.5">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-400/30 flex items-center justify-center text-violet-300 shrink-0">
+                                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400" data-i18n="card_arch_label">Architecture</div>
+                                        <div class="text-[0.94rem] font-semibold text-white leading-snug" data-i18n="card_arch_val">Novel Hybrid Micro-Core</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-xs text-emerald-400 shrink-0">0.4ms IPC</span>
+                            </div>
+
+                            <div class="flex items-center justify-between glass-pill rounded-2xl p-3.5">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                                        <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400" data-i18n="card_ai_label">Offline Neural Engine</div>
+                                        <div class="text-[0.94rem] font-semibold text-white leading-snug" data-i18n="card_ai_val">100% Local • Zero Cloud</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-xs text-cyan-300 shrink-0">ACTIVE</span>
+                            </div>
+
+                            <div class="flex items-center justify-between glass-pill rounded-2xl p-3.5">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-300 shrink-0">
+                                        <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400" data-i18n="card_suite_label">Signature Suite</div>
+                                        <div class="text-[0.94rem] font-semibold text-white leading-snug" data-i18n="card_suite_val">AI-Powered Office Apps</div>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-xs text-fuchsia-300 shrink-0">NATIVE</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Terminal Footer -->
+                        <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-4 font-mono text-xs text-slate-300 space-y-1.5 leading-relaxed" dir="ltr">
+                            <div class="flex items-center gap-2 text-cyan-400">
+                                <span>youssef@unusual-os:~$</span>
+                                <span class="text-slate-200">status --security --ai</span>
+                            </div>
+                            <div class="text-emerald-400/90">[OK] Hardened memory isolation & encrypted VFS</div>
+                            <div class="text-violet-300/90">[AI] Offline NLP, Code Synthesis & Office Copilot ready.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. FLAGSHIP SPOTLIGHT — UNUSUAL OS (INTERACTIVE DEMO)     -->
+        <!-- ========================================================= -->
+        <section id="unusual-os" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 section-eyebrow font-mono uppercase text-cyan-300">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span data-i18n="os_kicker">Flagship Proprietary Creation</span>
+                    </div>
+                    <h2 class="font-display section-heading-h2 font-bold text-white" data-i18n="os_title">
+                        Unusual OS — Next-Generation Closed-Source Operating System
+                    </h2>
+                </div>
+                <div class="glass-pill px-4 py-2 rounded-xl text-xs font-mono text-amber-300 border-amber-400/30 self-start md:self-auto flex items-center gap-2 shrink-0">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="os_proprietary">Proprietary Closed-Source Architecture</span>
+                </div>
+            </div>
+
+            <!-- Interactive Unusual OS Desktop Simulator -->
+            <div class="glass-window rounded-3xl overflow-hidden">
+                <!-- OS Top Bar -->
+                <div class="bg-slate-950/70 border-b border-white/10 px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet-600 to-cyan-400 flex items-center justify-center font-display font-bold text-xs text-white">U</div>
+                        <span class="font-display font-semibold text-sm text-white">Unusual OS Environment</span>
+                        <span class="hidden sm:inline-block text-xs text-slate-400 font-mono">| Interactive Preview</span>
+                    </div>
+
+                    <!-- OS Interactive Tabs -->
+                    <div class="flex flex-wrap gap-1.5" role="tablist">
+                        <button type="button" onclick="switchOsTab('arch')" id="tab-arch" class="os-tab active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-violet-600/80 text-white shadow-md shadow-violet-600/25">
+                            <span data-i18n="tab_arch">New Architecture</span>
+                        </button>
+                        <button type="button" onclick="switchOsTab('ai')" id="tab-ai" class="os-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-300 hover:bg-white/10">
+                            <span data-i18n="tab_ai">Fast Offline AI Core</span>
+                        </button>
+                        <button type="button" onclick="switchOsTab('office')" id="tab-office" class="os-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-300 hover:bg-white/10">
+                            <span data-i18n="tab_office">★ AI Office Suite</span>
+                        </button>
+                        <button type="button" onclick="switchOsTab('security')" id="tab-security" class="os-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-300 hover:bg-white/10">
+                            <span data-i18n="tab_security">Security & Deep Core</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OS Workspace Body -->
+                <div class="p-6 sm:p-8 lg:p-9 grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Dynamic Tab Content (Left 7 cols) -->
+                    <div id="os-panel-content" class="lg:col-span-7 space-y-5">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+
+                    <!-- Live Offline AI Command Sandbox (Right 5 cols) -->
+                    <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4 border-cyan-400/25">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="bot" class="w-5 h-5 text-cyan-300 shrink-0"></i>
+                                <span class="font-display font-semibold text-[0.95rem] text-white" data-i18n="ai_sandbox_title">Unusual Offline AI Assistant</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">OFFLINE</span>
+                        </div>
+
+                        <p class="card-body-copy text-slate-300/90" data-i18n="ai_sandbox_desc">
+                            Test Unusual OS's built-in offline AI engine—capable of coding, NLP, information retrieval, and automating AI Office documents without an internet connection:
+                        </p>
+
+                        <!-- Quick Prompt Buttons -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="runOfflineAi('office')" class="glass-pill hover:bg-violet-500/25 text-xs px-3 py-1.5 rounded-lg text-violet-200 transition-colors cursor-pointer">
+                                ✨ <span data-i18n="prompt_office">Draft AI Office Report</span>
+                            </button>
+                            <button type="button" onclick="runOfflineAi('code')" class="glass-pill hover:bg-cyan-500/25 text-xs px-3 py-1.5 rounded-lg text-cyan-200 transition-colors cursor-pointer">
+                                💻 <span data-i18n="prompt_code">Generate C Kernel IPC</span>
+                            </button>
+                            <button type="button" onclick="runOfflineAi('nlp')" class="glass-pill hover:bg-fuchsia-500/25 text-xs px-3 py-1.5 rounded-lg text-fuchsia-200 transition-colors cursor-pointer">
+                                🧠 <span data-i18n="prompt_nlp">Summarize & Translate (EN/AR)</span>
+                            </button>
+                        </div>
+
+                        <!-- Simulated AI Output Console -->
+                        <div id="ai-console-output" class="rounded-xl bg-slate-950/85 border border-white/10 p-4 font-mono text-xs text-slate-200 min-h-[165px] max-h-[220px] overflow-y-auto space-y-2 leading-relaxed" dir="ltr">
+                            <div class="text-cyan-400">// Unusual OS Offline Neural Core v4.0 Ready</div>
+                            <div class="text-slate-400">Select a capability above to simulate local on-device execution across Coding, NLP, and AI Office Apps...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. SYSTEMS & LINUX ENGINEERING                            -->
+        <!-- ========================================================= -->
+        <section id="systems" class="space-y-9 scroll-mt-24">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 section-eyebrow font-mono uppercase text-violet-300">
+                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                    <span data-i18n="sys_kicker">Low-Level & Kernel Mastery</span>
+                </div>
+                <h2 class="font-display section-heading-h2 font-bold text-white" data-i18n="sys_title">
+                    Two Operating Systems Built & 15+ Linux Distributions Explored
+                </h2>
+                <p class="section-lead text-slate-300/90" data-i18n="sys_subtitle">
+                    Deep hands-on engineering across hardware-software boundaries, custom kernel design in C, and Linux system architecture.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1: Custom OS -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/30 to-indigo-500/20 border border-violet-400/30 flex items-center justify-center text-violet-300 group-hover:scale-110 transition-transform">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display card-title-h3 text-white" data-i18n="sys_c1_title">Programmed My Own OS</h3>
+                    <p class="card-body-copy text-slate-300/90" data-i18n="sys_c1_desc">
+                        Architected and coded from scratch in C and assembly—implementing custom process scheduling, memory management, inter-process communication (IPC), interrupt handling, and system calls.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-violet-200">C / Embedded C</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-cyan-200">Kernel & IPC</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-fuchsia-200">Syscalls</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Custom Linux Distro -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/30 to-emerald-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition-transform">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display card-title-h3 text-white" data-i18n="sys_c2_title">Custom Linux Distribution</h3>
+                    <p class="card-body-copy text-slate-300/90" data-i18n="sys_c2_desc">
+                        Engineered a tailored Linux distribution from the ground up—configuring kernel modules, init systems, custom package toolchains, hardened security policies, and streamlined desktop environments.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-cyan-200">Custom Kernel</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-emerald-200">VFS & Drivers</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-violet-200">System Toolchain</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: 15+ Linux Distros Explored -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500/30 to-amber-500/20 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-300 group-hover:scale-110 transition-transform">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-display card-title-h3 text-white" data-i18n="sys_c3_title">15+ Linux Distros Explored</h3>
+                    <p class="card-body-copy text-slate-300/90" data-i18n="sys_c3_desc">
+                        Extensive comparative research across 15+ Linux distributions (Arch, Debian, Fedora, Gentoo, Ubuntu, Kali, Alpine, openSUSE, Void & more) to distill the finest architecture ideas into Unusual OS.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-fuchsia-200">Arch / Gentoo</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-amber-200">Debian / Fedora</span>
+                        <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-cyan-200">15+ Ecosystems</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. 150+ APPLICATIONS SHIPPED SHOWCASE                     -->
+        <!-- ========================================================= -->
+        <section id="apps" class="space-y-9 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 section-eyebrow font-mono uppercase text-fuchsia-300">
+                        <i data-lucide="app-window" class="w-4 h-4"></i>
+                        <span data-i18n="apps_kicker">Real-World Software Production</span>
+                    </div>
+                    <h2 class="font-display section-heading-h2 font-bold text-white" data-i18n="apps_title">
+                        150+ Applications Shipped
+                    </h2>
+                    <p class="section-lead text-slate-300/90" data-i18n="apps_subtitle">
+                        A prolific portfolio spanning AI-powered Office suites, standard desktop applications, and high-efficiency productivity tools.
+                    </p>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="filterApps('all')" class="app-filter active px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-cyan-500 text-white cursor-pointer transition-all">
+                        <span data-i18n="filter_all">All (150+)</span>
+                    </button>
+                    <button type="button" onclick="filterApps('office')" class="app-filter glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/15 cursor-pointer transition-all">
+                        ★ <span data-i18n="filter_office">AI Office Suite</span>
+                    </button>
+                    <button type="button" onclick="filterApps('productivity')" class="app-filter glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/15 cursor-pointer transition-all">
+                        <span data-i18n="filter_prod">Productivity</span>
+                    </button>
+                    <button type="button" onclick="filterApps('standard')" class="app-filter glass-pill px-4 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-white/15 cursor-pointer transition-all">
+                        <span data-i18n="filter_std">Standard & System Apps</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Favorite Callout Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-fuchsia-400/30 bg-gradient-to-r from-violet-950/50 via-indigo-950/40 to-cyan-950/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-violet-600 flex items-center justify-center text-white shrink-0 shadow-lg shadow-fuchsia-500/30">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-fuchsia-300">
+                            <span>★ PERSONAL FAVORITE FLAGSHIP</span>
+                        </div>
+                        <h3 class="font-display card-title-h3 text-white" data-i18n="fav_office_title">
+                            AI-Powered Office Applications Suite
+                        </h3>
+                        <p class="card-body-copy text-slate-300 max-w-2xl" data-i18n="fav_office_desc">
+                            My favorite creations among all 150+ shipped apps—intelligently fusing word processing, smart spreadsheets, and dynamic presentations with Unusual OS's fast offline AI for instant drafting, data analysis, and bilingual localization.
+                        </p>
+                    </div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30 shrink-0">
+                    AI-NATIVE OFFICE
+                </span>
+            </div>
+
+            <!-- Apps Grid -->
+            <div id="apps-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered via JS for clean bilingual & filter support -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. VERIFIED CERTIFICATIONS VAULT                          -->
+        <!-- ========================================================= -->
+        <section id="certificates" class="space-y-9 scroll-mt-24">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 section-eyebrow font-mono uppercase text-emerald-300">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span data-i18n="cert_kicker">Verified Technical Credentials</span>
+                </div>
+                <h2 class="font-display section-heading-h2 font-bold text-white" data-i18n="cert_title">
+                    Certifications & Bilingual Technical Mastery
+                </h2>
+                <p class="section-lead text-slate-300/90" data-i18n="cert_subtitle">
+                    Dual-language credentials in English and Arabic demonstrating deep systems programming, hardware architecture, and technical localization capability. Click any Certificate ID to copy.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Cert 1: Operating Systems Basics -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 md:col-span-2 border-cyan-400/25">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Cisco Networking Academy</span>
+                                    <span class="text-xs text-slate-400 font-mono">08 Oct 2026 / Dec 2026</span>
+                                </div>
+                                <h3 class="font-display card-title-h3 text-white mt-2" data-i18n="c1_title">Operating Systems Basics</h3>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="copyText('2612aac4-888d-4a28-ba33-233fdd8011fe', 'Certificate ID copied!')" class="glass-pill hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs font-mono text-cyan-200 flex items-center gap-2 self-start cursor-pointer transition-all active:scale-95 break-all text-start" title="Copy Certificate ID">
+                            <span>ID: 2612aac4-888d-4a28-ba33-233fdd8011fe</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                        </button>
+                    </div>
+                    <p class="card-body-copy text-slate-300/90" data-i18n="c1_focus">
+                        <strong>Focus:</strong> OS fundamentals — process management, memory scheduling, file systems, concurrency, kernel architectures, inter-process communication (IPC), and system call implementation.
+                    </p>
+                </div>
+
+                <!-- Cert 2: C Programming Language (English) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-violet-500/20 text-violet-200 border border-violet-400/30">ENGLISH • 5h 15m</span>
+                            <span class="text-xs text-slate-400 font-mono">27/06/2026</span>
+                        </div>
+                        <h3 class="font-display card-title-h3 text-white" data-i18n="c2_title">C Programming Language (English)</h3>
+                        <p class="card-body-copy text-slate-300/90" data-i18n="c2_focus">
+                            C fundamentals, low-level memory management, pointers, control structures, system programming, and embedded C development.
+                        </p>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="copyText('PWQfALV7pr', 'Cert ID PWQfALV7pr copied!')" class="glass-pill hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs font-mono text-violet-200 inline-flex items-center gap-2 cursor-pointer transition-all active:scale-95">
+                            <span>Cert ID: PWQfALV7pr</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 3: C Programming Language (Arabic) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">ARABIC • العربية</span>
+                            <span class="text-xs text-slate-400 font-mono">27/06/2026</span>
+                        </div>
+                        <h3 class="font-display card-title-h3 text-white" data-i18n="c3_title">C Programming Language (Arabic)</h3>
+                        <p class="card-body-copy text-slate-300/90" data-i18n="c3_focus">
+                            System programming, pointers, and memory management mastered with Arabic technical documentation—demonstrating cross-language technical communication.
+                        </p>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="copyText('f9tzOwWnvF', 'Cert ID f9tzOwWnvF copied!')" class="glass-pill hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs font-mono text-emerald-200 inline-flex items-center gap-2 cursor-pointer transition-all active:scale-95">
+                            <span>Cert ID: f9tzOwWnvF</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 4: Hardware Essentials (English) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">ENGLISH • 1h 14m</span>
+                            <span class="text-xs text-slate-400 font-mono">30/07/2026</span>
+                        </div>
+                        <h3 class="font-display card-title-h3 text-white" data-i18n="c4_title">Hardware Essentials (English)</h3>
+                        <p class="card-body-copy text-slate-300/90" data-i18n="c4_focus">
+                            CPU architectures, memory hierarchies, I/O systems, embedded systems fundamentals, hardware-software interaction, interrupt handling, and peripheral interfacing.
+                        </p>
+                    </div>
+                    <div class="pt-1">
+                        <button type="button" onclick="copyText('4r7liIjrIX', 'Cert ID 4r7liIjrIX copied!')" class="glass-pill hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs font-mono text-cyan-200 inline-flex items-center gap-2 cursor-pointer transition-all active:scale-95">
+                            <span>Cert ID: 4r7liIjrIX</span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cert 5: Hardware Essentials (Arabic) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">ARABIC • العربية</span>
+                            <span class="text-xs text-slate-400 font-mono">30/07/2026</span>
+                        </div>
+                        <h3 class="font-display card-title-h3 text-white" data-i18n="c5_title">Hardware Essentials (Arabic)</h3>
+                        <p class="card-body-copy text-slate-300/90" data-i18n="c5_focus">
+                            CPU architectures, memory hierarchies, I/O subsystems, and interrupt handling localized in Arabic—bridging low-level hardware engineering across two languages.
+                        </p>
+                    </div>
+                    <div class="pt-1">
+                        <span class="glass-pill px-3.5 py-2 rounded-xl text-xs font-mono text-emerald-200 inline-flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span data-i18n="c5_badge">Verified Bilingual Localization</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. CONTACT & FOOTER CARD                                  -->
+        <!-- ========================================================= -->
+        <footer id="contact" class="scroll-mt-24">
+            <div class="glass-window rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
+                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent"></div>
+                
+                <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 rounded-full section-eyebrow font-mono uppercase text-cyan-300">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="footer_kicker">Initiate Direct Connection</span>
+                </div>
+
+                <h2 class="font-display section-heading-h2 font-bold text-white max-w-2xl mx-auto" data-i18n="footer_title">
+                    Let's Build the Future of Operating Systems & Offline AI
+                </h2>
+
+                <p class="section-lead text-slate-300/90 mx-auto" data-i18n="footer_desc">
+                    Reach out regarding systems engineering, Unusual OS collaborations, custom Linux architectures, or AI-powered software development.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <a href="mailto:yousef.elbasha131@gmail.com" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-semibold text-sm bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-500 hover:to-cyan-400 text-white shadow-lg shadow-violet-600/30 transition-all active:scale-95">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>yousef.elbasha131@gmail.com</span>
+                    </a>
+
+                    <button type="button" onclick="copyText('yousef.elbasha131@gmail.com', 'Email address copied!')" class="glass-card hover:bg-white/10 inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl font-semibold text-sm text-slate-200 cursor-pointer transition-all active:scale-95">
+                        <i data-lucide="copy" class="w-4 h-4 text-violet-300"></i>
+                        <span data-i18n="footer_copy">Copy Email</span>
+                    </button>
+
+                    <a href="https://www.linkedin.com/in/youssef-mohammed-b59a45426" target="_blank" rel="noopener noreferrer" class="glass-card hover:bg-white/10 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-semibold text-sm text-cyan-200 transition-all active:scale-95">
+                        <i data-lucide="linkedin" class="w-4 h-4 text-cyan-400"></i>
+                        <span>linkedin.com/in/youssef-mohammed-b59a45426</span>
+                    </a>
+                </div>
+
+                <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                    <span>© 2026 Youssef Mohammed Elsayed. All rights reserved.</span>
+                    <span class="font-mono text-slate-400">Unusual OS • Closed-Source Systems Engineering</span>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE LOGIC & BILINGUAL ENGINE (EN / AR)            -->
+    <!-- ========================================================= -->
+    <script>
+        let currentLang = 'en';
+        let currentOsTab = 'arch';
+        let currentAppFilter = 'all';
+
+        // Bilingual Dictionary
+        const i18n = {
+            en: {
+                nav_name: "Youssef Mohammed Elsayed",
+                nav_role: "OS Architect",
+                nav_os: "Unusual OS",
+                nav_systems: "Systems & Linux",
+                nav_apps: "150+ Apps",
+                nav_certs: "Certifications",
+                nav_connect: "Connect",
+                hero_badge: "Creator of Unusual OS • Closed-Source AI-Native Architecture",
+                hero_greeting: "Hello, I'm",
+                hero_name: "Youssef Mohammed Elsayed",
+                hero_tagline: "Systems Architect • OS Creator • AI-Powered Application Engineer",
+                hero_desc: 'Engineering operating systems from bare metal to dream-like user experiences. Creator of <strong class="text-cyan-300 font-semibold">Unusual OS</strong>—a proprietary, high-security operating system powered by an ultra-fast offline AI core—alongside a custom Linux distribution and <strong class="text-violet-300 font-semibold">150+ shipped applications</strong>.',
+                stat_os: "Custom OS & Linux",
+                stat_linux: "Linux Distros",
+                stat_apps: "Apps Shipped",
+                stat_lang: "Bilingual Certified",
+                hero_linkedin: "LinkedIn Profile",
+                card_arch_label: "Architecture",
+                card_arch_val: "Novel Hybrid Micro-Core",
+                card_ai_label: "Offline Neural Engine",
+                card_ai_val: "100% Local • Zero Cloud",
+                card_suite_label: "Signature Suite",
+                card_suite_val: "AI-Powered Office Apps",
+                os_kicker: "Flagship Proprietary Creation",
+                os_title: "Unusual OS — Next-Generation Closed-Source Operating System",
+                os_proprietary: "Proprietary Closed-Source Architecture",
+                tab_arch: "New Architecture",
+                tab_ai: "Fast Offline AI Core",
+                tab_office: "★ AI Office Suite",
+                tab_security: "Security & Deep Core",
+                ai_sandbox_title: "Unusual Offline AI Assistant",
+                ai_sandbox_desc: "Test Unusual OS's built-in offline AI engine—capable of coding, NLP, information retrieval, and automating AI Office documents without an internet connection:",
+                prompt_office: "Draft AI Office Report",
+                prompt_code: "Generate C Kernel IPC",
+                prompt_nlp: "Summarize & Translate (EN/AR)",
+                sys_kicker: "Low-Level & Kernel Mastery",
+                sys_title: "Two Operating Systems Built & 15+ Linux Distributions Explored",
+                sys_subtitle: "Deep hands-on engineering across hardware-software boundaries, custom kernel design in C, and Linux system architecture.",
+                sys_c1_title: "Programmed My Own OS",
+                sys_c1_desc: "Architected and coded from scratch in C and assembly—implementing custom process scheduling, memory management, inter-process communication (IPC), interrupt handling, and system calls.",
+                sys_c2_title: "Custom Linux Distribution",
+                sys_c2_desc: "Engineered a tailored Linux distribution from the ground up—configuring kernel modules, init systems, custom package toolchains, hardened security policies, and streamlined desktop environments.",
+                sys_c3_title: "15+ Linux Distros Explored",
+                sys_c3_desc: "Extensive comparative research across 15+ Linux distributions (Arch, Debian, Fedora, Gentoo, Ubuntu, Kali, Alpine, openSUSE, Void & more) to distill the finest architecture ideas into Unusual OS.",
+                apps_kicker: "Real-World Software Production",
+                apps_title: "150+ Applications Shipped",
+                apps_subtitle: "A prolific portfolio spanning AI-powered Office suites, standard desktop applications, and high-efficiency productivity tools.",
+                filter_all: "All (150+)",
+                filter_office: "AI Office Suite",
+                filter_prod: "Productivity",
+                filter_std: "Standard & System Apps",
+                fav_office_title: "AI-Powered Office Applications Suite",
+                fav_office_desc: "My favorite creations among all 150+ shipped apps—intelligently fusing word processing, smart spreadsheets, and dynamic presentations with Unusual OS's fast offline AI for instant drafting, data analysis, and bilingual localization.",
+                cert_kicker: "Verified Technical Credentials",
+                cert_title: "Certifications & Bilingual Technical Mastery",
+                cert_subtitle: "Dual-language credentials in English and Arabic demonstrating deep systems programming, hardware architecture, and technical localization capability. Click any Certificate ID to copy.",
+                c1_title: "Operating Systems Basics",
+                c1_focus: "Focus: OS fundamentals — process management, memory scheduling, file systems, concurrency, kernel architectures, inter-process communication (IPC), and system call implementation.",
+                c2_title: "C Programming Language (English)",
+                c2_focus: "C fundamentals, low-level memory management, pointers, control structures, system programming, and embedded C development.",
+                c3_title: "C Programming Language (Arabic)",
+                c3_focus: "System programming, pointers, and memory management mastered with Arabic technical documentation—demonstrating cross-language technical communication.",
+                c4_title: "Hardware Essentials (English)",
+                c4_focus: "CPU architectures, memory hierarchies, I/O systems, embedded systems fundamentals, hardware-software interaction, interrupt handling, and peripheral interfacing.",
+                c5_title: "Hardware Essentials (Arabic)",
+                c5_focus: "CPU architectures, memory hierarchies, I/O subsystems, and interrupt handling localized in Arabic—bridging low-level hardware engineering across two languages.",
+                c5_badge: "Verified Bilingual Localization",
+                footer_kicker: "Initiate Direct Connection",
+                footer_title: "Let's Build the Future of Operating Systems & Offline AI",
+                footer_desc: "Reach out regarding systems engineering, Unusual OS collaborations, custom Linux architectures, or AI-powered software development.",
+                footer_copy: "Copy Email"
+            },
+            ar: {
+                nav_name: "يوسف محمد السيد",
+                nav_role: "معماري أنظمة تشغيل",
+                nav_os: "نظام Unusual OS",
+                nav_systems: "الأنظمة ولينكس",
+                nav_apps: "أكثر من 150 تطبيقاً",
+                nav_certs: "الشهادات المعتمدة",
+                nav_connect: "تواصل معي",
+                hero_badge: "مبتكر نظام Unusual OS • معمارية مغلقة المصدر مدعومة بالذكاء الاصطناعي",
+                hero_greeting: "مرحباً، أنا",
+                hero_name: "يوسف محمد السيد",
+                hero_tagline: "معماري أنظمة • مطور أنظمة تشغيل • مهندس تطبيقات الذكاء الاصطناعي",
+                hero_desc: 'أقوم ببناء أنظمة التشغيل من المستوى العتادي المنخفض وصولاً إلى واجهات مستخدم تحاكي الخيال. مبتكر نظام <strong class="text-cyan-300 font-semibold">Unusual OS</strong> — نظام تشغيل خاص ومغلق المصدر فائق الأمان ومدمج بنواة ذكاء اصطناعي سريعة تعمل بدون إنترنت — إلى جانب توزيعة لينكس خاصة وأكثر من <strong class="text-violet-300 font-semibold">150 تطبيقاً منشوراً</strong>.',
+                stat_os: "نظام تشغيل خاص وتوزيعة لينكس",
+                stat_linux: "توزيعة لينكس تم استكشافها",
+                stat_apps: "تطبيق تم تطويره وإطلاقه",
+                stat_lang: "شهادات ثنائية اللغة (عربي/إنجليزي)",
+                hero_linkedin: "ملف لينكد إن",
+                card_arch_label: "المعمارية",
+                card_arch_val: "نواة هجينة بمعمارية مبتكرة",
+                card_ai_label: "محرك الذكاء الاصطناعي",
+                card_ai_val: "يعمل 100% محلياً بدون إنترنت",
+                card_suite_label: "الحزمة المفضلة",
+                card_suite_val: "تطبيقات أوفيس بالذكاء الاصطناعي",
+                os_kicker: "المشروع الرائد مغلق المصدر",
+                os_title: "نظام Unusual OS — الجيل القادم من أنظمة التشغيل مغلقة المصدر",
+                os_proprietary: "معمارية خاصة مغلقة المصدر",
+                tab_arch: "المعمارية الجديدة",
+                tab_ai: "الذكاء الاصطناعي المحلي",
+                tab_office: "★ حزمة أوفيس الذكية",
+                tab_security: "الأمان والنواة العميقة",
+                ai_sandbox_title: "مساعد Unusual AI المحلي (بدون إنترنت)",
+                ai_sandbox_desc: "جرّب محرك الذكاء الاصطناعي المدمج داخل نظام Unusual OS — القادر على البرمجة، معالجة اللغات الطبيعية (NLP)، استرجاع المعلومات، وأتمتة مستندات الأوفيس بدون اتصال بالإنترنت:",
+                prompt_office: "إنشاء تقرير أوفيس ذكي",
+                prompt_code: "توليد كود نواة بلغة C",
+                prompt_nlp: "تلخيص وترجمة فورية (عربي/إنجليزي)",
+                sys_kicker: "إتقان البرمجة منخفضة المستوى والنواة",
+                sys_title: "برمجة نظامي تشغيل واستكشاف أكثر من 15 توزيعة لينكس",
+                sys_subtitle: "خبرة هندسية عميقة في التفاعل بين العتاد والبرمجيات، وتصميم النواة بلغة C، ومعمارية أنظمة لينكس.",
+                sys_c1_title: "برمجة نظام تشغيل خاص من الصفر",
+                sys_c1_desc: "تصميم وبرمجة نظام تشغيل متكامل بلغة C — يشمل جدولة العمليات، إدارة الذاكرة، الاتصال بين العمليات (IPC)، معالجة المقاطعات، وتنفيذ استدعاءات النظام.",
+                sys_c2_title: "توزيعة لينكس مخصصة",
+                sys_c2_desc: "بناء توزيعة لينكس خاصة من الأساس — مع تخصيص وحدات النواة، أنظمة الإقلاع، حزم الأدوات البرمجية، سياسات الحماية المتقدمة، وبيئة سطح مكتب سلسة.",
+                sys_c3_title: "استكشاف 15+ توزيعة لينكس",
+                sys_c3_desc: "دراسة وتحليل عميق لأكثر من 15 توزيعة لينكس (مثل Arch و Debian و Fedora و Gentoo و Ubuntu و Kali و Alpine و openSUSE) لاستخلاص أفضل الأفكار المعمارية.",
+                apps_kicker: "إنتاج برمجي واقعي واسع النطاق",
+                apps_title: "أكثر من 150 تطبيقاً تم تطويره",
+                apps_subtitle: "مجموعة ضخمة من التطبيقات تشمل حزم الأوفيس المدعومة بالذكاء الاصطناعي، التطبيقات القياسية، وأدوات الإنتاجية الاحترافية.",
+                filter_all: "الكل (150+)",
+                filter_office: "تطبيقات أوفيس الذكية",
+                filter_prod: "الإنتاجية",
+                filter_std: "التطبيقات القياسية والنظام",
+                fav_office_title: "حزمة تطبيقات الأوفيس المدعومة بالذكاء الاصطناعي",
+                fav_office_desc: "تطبيقاتي المفضلة من بين أكثر من 150 تطبيقاً — حيث تدمج معالجة النصوص، الجداول الذكية، والعروض التقديمية مع الذكاء الاصطناعي السريع في Unusual OS للصياغة الفورية وتحليل البيانات.",
+                cert_kicker: "اعتمادات وشهادات تقنية موثقة",
+                cert_title: "الشهادات المعتمدة والإتقان التقني ثنائي اللغة",
+                cert_subtitle: "شهادات باللغتين الإنجليزية والعربية تثبت التمكن العميق في برمجة الأنظمة، معمارية العتاد، وتعريب المحتوى التقني. انقر على رقم الشهادة لنسخه.",
+                c1_title: "أساسيات أنظمة التشغيل (Operating Systems Basics)",
+                c1_focus: "التركيز: أساسيات أنظمة التشغيل — إدارة العمليات، جدولة الذاكرة، أنظمة الملفات، التزامن، معماريات النواة، الاتصال بين العمليات (IPC)، وتنفيذ استدعاءات النظام.",
+                c2_title: "لغة البرمجة C (باللغة الإنجليزية)",
+                c2_focus: "أساسيات لغة C، إدارة الذاكرة منخفضة المستوى، المؤشرات (Pointers)، هياكل التحكم، برمجة الأنظمة، والأنظمة المدمجة.",
+                c3_title: "لغة البرمجة C (باللغة العربية)",
+                c3_focus: "برمجة الأنظمة وإدارة الذاكرة والمؤشرات باللغة العربية — مما يبرهن على القدرة العالية على التواصل التقني والتعريب الهندسي.",
+                c4_title: "أساسيات العتاد الصلب (Hardware Essentials - إنجليزي)",
+                c4_focus: "معماريات المعالجات (CPU)، تسلسل الذاكرة، أنظمة الإدخال والإخراج، الأنظمة المدمجة، والتفاعل بين العتاد والبرمجيات ومعالجة المقاطعات.",
+                c5_title: "أساسيات العتاد الصلب (Hardware Essentials - عربي)",
+                c5_focus: "معماريات المعالجات، تسلسل الذاكرة، وأنظمة الإدخال والإخراج باللغة العربية — ربط هندسة العتاد منخفضة المستوى بكلتا اللغتين.",
+                c5_badge: "توطين وتعريب تقني موثق",
+                footer_kicker: "تواصل مباشر",
+                footer_title: "لنبني معاً مستقبل أنظمة التشغيل والذكاء الاصطناعي المحلي",
+                footer_desc: "تواصل معي بخصوص هندسة الأنظمة، نظام Unusual OS، توزيعات لينكس المخصصة، أو تطوير التطبيقات الذكية.",
+                footer_copy: "نسخ البريد الإلكتروني"
+            }
+        };
+
+        // Unusual OS Interactive Tab Content
+        const osTabsData = {
+            arch: {
+                en: {
+                    badge: "REIMAGINED OS ARCHITECTURE",
+                    title: "Novel Closed-Source Kernel & Deep System Architecture",
+                    desc: "Built from the ground up rather than relying on legacy paradigms. Unusual OS introduces an ultra-low-latency messaging bus, deterministic memory scheduling, and direct neural-core hooks right inside the system layer.",
+                    bullets: [
+                        "Proprietary closed-source architecture engineered for maximum speed and integrity.",
+                        "Zero-copy inter-process communication (IPC) and hardware-aware thread scheduling.",
+                        "Deep system-level features with built-in native utilities unified under a cohesive glass UI."
+                    ]
+                },
+                ar: {
+                    badge: "معمارية نظام تشغيل مبتكرة",
+                    title: "نواة مغلقة المصدر ومعمارية نظام عميقة وجديدة كلياً",
+                    desc: "تم بناؤه من الصفر دون التقيد بالأنماط التقليدية القديمة. يقدم نظام Unusual OS ناقل رسائل فائق السرعة، وجدولة ذكية للذاكرة، وربطاً مباشراً مع نواة الذكاء الاصطناعي داخل طبقة النظام.",
+                    bullets: [
+                        "معمارية خاصة مغلقة المصدر مصممة لتحقيق أقصى درجات السرعة والموثوقية.",
+                        "اتصال فائق السرعة بين العمليات (IPC) وجدولة خيوط متوافقة مع العتاد.",
+                        "ميزات عميقة على مستوى النظام مع تطبيقات مدمجة متكاملة بواجهة زجاجية عصرية."
+                    ]
+                }
+            },
+            ai: {
+                en: {
+                    badge: "ULTRA-FAST OFFLINE NEURAL CORE",
+                    title: "All-in-One Offline AI: Coding, NLP, Info & Automation",
+                    desc: "Unusual OS embeds a high-speed AI engine directly into the operating system—requiring zero cloud connectivity. It understands natural language, writes and debugs code, retrieves deep knowledge, and controls OS workflows instantaneously.",
+                    bullets: [
+                        "100% Offline Execution: Complete privacy with sub-millisecond local inference.",
+                        "Full-Spectrum Intelligence: Code generation, NLP analysis, programming assistance, and deep info synthesis.",
+                        "System-Wide Copilot: Trigger AI actions inside any built-in application or terminal."
+                    ]
+                },
+                ar: {
+                    badge: "نواة ذكاء اصطناعي محلية فائقة السرعة",
+                    title: "ذكاء اصطناعي شامل بدون إنترنت: برمجة، NLP، معلومات وأتمتة",
+                    desc: "يدمج نظام Unusual OS محرك ذكاء اصطناعي فائق السرعة مباشرة داخل النظام دون الحاجة لأي اتصال بالإنترنت. يفهم اللغات الطبيعية، يكتب الأكواد البرمجية، يسترجع المعلومات، ويدير مهام النظام فوراً.",
+                    bullets: [
+                        "يعمل 100% بدون إنترنت: خصوصية تامة واستجابة فورية على الجهاز.",
+                        "قدرات شاملة: كتابة الأكواد، معالجة اللغات الطبيعية (NLP)، البرمجة، وتحليل المعلومات.",
+                        "مساعد مدمج على مستوى النظام بالكامل وفي جميع التطبيقات."
+                    ]
+                }
+            },
+            office: {
+                en: {
+                    badge: "★ PERSONAL FAVORITE BUILT-IN SUITE",
+                    title: "AI-Powered Office Applications Suite",
+                    desc: "Among all 150+ applications I have built, the AI-powered Office suite inside Unusual OS is my absolute favorite. Every document, spreadsheet, and presentation is natively supercharged by the offline AI engine.",
+                    bullets: [
+                        "Unusual Writer AI: Auto-drafts technical specs, bilingual reports (EN/AR), and executive summaries.",
+                        "Unusual Calc AI: Natural-language formulas, instant trend forecasting, and automated data cleanup.",
+                        "Unusual Slides AI: Converts raw notes into structured, visually balanced presentations offline."
+                    ]
+                },
+                ar: {
+                    badge: "★ الحزمة المفضلة المدمجة في النظام",
+                    title: "حزمة تطبيقات الأوفيس المدعومة بالذكاء الاصطناعي",
+                    desc: "من بين أكثر من 150 تطبيقاً قمت بتطويرها، تُعد تطبيقات الأوفيس المدعومة بالذكاء الاصطناعي في Unusual OS هي المفضلة لدي؛ حيث يتم تعزيز كل مستند وجدول بيانات وعرض تقديمي بالذكاء الاصطناعي المحلي.",
+                    bullets: [
+                        "معالج النصوص الذكي: صياغة التقارير التقنية وثنائية اللغة (عربي/إنجليزي) تلقائياً.",
+                        "الجداول الذكية: إنشاء المعادلات باللغة الطبيعية وتحليل البيانات الفوري بدون إنترنت.",
+                        "العروض التقديمية الذكية: تحويل الملاحظات إلى شرائح احترافية منظمة بضغطة زر."
+                    ]
+                }
+            },
+            security: {
+                en: {
+                    badge: "HARDENED CLOSED-SOURCE DEFENSE",
+                    title: "Zero-Trust Kernel Isolation & Cryptographic Integrity",
+                    desc: "Security isn't an afterthought in Unusual OS—it is woven into its closed-source kernel architecture. Because the AI runs 100% offline, sensitive user data and proprietary code never leave the machine.",
+                    bullets: [
+                        "Strict capability-based sandboxing isolating every application and system service.",
+                        "Hardware-assisted memory protection against buffer overflows and privilege escalation.",
+                        "Air-gapped AI privacy: Zero telemetry, zero external API leaks."
+                    ]
+                },
+                ar: {
+                    badge: "حماية متقدمة ونواة مغلقة المصدر",
+                    title: "عزل صارم للنواة وتشفير متكامل للبيانات",
+                    desc: "الأمان في نظام Unusual OS جزء أصيل من معماريته مغلقة المصدر. وبما أن الذكاء الاصطناعي يعمل محلياً بالكامل بدون إنترنت، فإن بيانات المستخدم وأكواده البرمجية لا تغادر الجهاز أبداً.",
+                    bullets: [
+                        "عزل كامل لكل تطبيق وخدمة نظام لمنع أي وصول غير مصرح به.",
+                        "حماية متقدمة للذاكرة مدعومة بالعتاد ضد الثغرات وتصعيد الصلاحيات.",
+                        "خصوصية مطلقة للذكاء الاصطناعي: لا تتبع ولا إرسال لأي بيانات خارج الجهاز."
+                    ]
+                }
+            }
+        };
+
+        // 150+ Apps Showcase Items
+        const appsShowcase = [
+            {
+                category: 'office',
+                featured: true,
+                icon: 'file-text',
+                color: 'fuchsia',
+                titleEn: 'Unusual AI Writer & Docs',
+                titleAr: 'محرر المستندات الذكي AI Writer',
+                descEn: 'AI-powered word processor with offline drafting, smart bilingual localization (EN/AR), and instant technical formatting.',
+                descAr: 'معالج نصوص مدعوم بالذكاء الاصطناعي للصياغة الفورية، التعريب الذكي، وتنسيق التقارير بدون إنترنت.',
+                tag: 'AI Office • Flagship'
+            },
+            {
+                category: 'office',
+                featured: true,
+                icon: 'table-2',
+                color: 'violet',
+                titleEn: 'Unusual AI Sheets & Analytics',
+                titleAr: 'الجداول الذكية AI Sheets',
+                descEn: 'Intelligent spreadsheet engine capable of generating complex formulas, charts, and insights from natural language queries.',
+                descAr: 'محرك جداول بيانات ذكي يولّد المعادلات المعقدة والرسوم البيانية والتحليلات عبر الأوامر النصية.',
+                tag: 'AI Office • Flagship'
+            },
+            {
+                category: 'office',
+                featured: true,
+                icon: 'presentation',
+                color: 'cyan',
+                titleEn: 'Unusual AI Deck Studio',
+                titleAr: 'استوديو العروض الذكية AI Deck',
+                descEn: 'Transforms structured outlines into polished, glass-styled slide decks offline in seconds.',
+                descAr: 'يحول الأفكار والمسودات إلى عروض تقديمية احترافية متكاملة محلياً في ثوانٍ معدودة.',
+                tag: 'AI Office • Flagship'
+            },
+            {
+                category: 'productivity',
+                featured: false,
+                icon: 'code-2',
+                color: 'emerald',
+                titleEn: 'Offline AI Code & C Studio',
+                titleAr: 'بيئة البرمجة والذكاء الاصطناعي',
+                descEn: 'Lightweight IDE with embedded offline AI code completion, C pointer diagnostics, and instant compiler integration.',
+                descAr: 'بيئة تطوير خفيفة مزودة بإكمال تلقائي للكود بدون إنترنت وتشخيص لمؤشرات لغة C.',
+                tag: 'Productivity • Dev'
+            },
+            {
+                category: 'productivity',
+                featured: false,
+                icon: 'folder-kanban',
+                color: 'amber',
+                titleEn: 'Neural Knowledge & Task Vault',
+                titleAr: 'خزنة المعرفة والمهام الذكية',
+                descEn: 'Encrypted personal knowledge base with semantic offline NLP search across thousands of notes and documents.',
+                descAr: 'قاعدة معرفة مشفرة مزودة ببحث دلالي ذكي (NLP) بدون إنترنت عبر آلاف الملاحظات والمستندات.',
+                tag: 'Productivity • NLP'
+            },
+            {
+                category: 'standard',
+                featured: false,
+                icon: 'hard-drive',
+                color: 'cyan',
+                titleEn: 'Standard Desktop & System Suite (100+ Tools)',
+                titleAr: 'حزمة التطبيقات القياسية والنظام (100+ أداة)',
+                descEn: 'Complete ecosystem of everyday standard apps: encrypted file manager, system monitor, media suite, terminal, and network diagnostics.',
+                descAr: 'منظومة متكاملة من التطبيقات القياسية: مدير ملفات مشفر، مراقب النظام، مشغل وسائط، طرفية، وأدوات الشبكة.',
+                tag: 'Standard & Core Apps'
+            }
+        ];
+
+        function renderOsTab() {
+            const data = osTabsData[currentOsTab][currentLang];
+            const container = document.getElementById('os-panel-content');
+            if (!container) return;
+
+            const bulletsHtml = data.bullets.map(b => `
+                <li class="flex items-start gap-3 card-body-copy text-slate-200/95">
+                    <span class="w-5 h-5 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0 mt-1">
+                        <i data-lucide="check" class="w-3 h-3"></i>
+                    </span>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wide bg-violet-500/20 text-violet-200 border border-violet-400/30">
+                    ${data.badge}
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                    ${data.title}
+                </h3>
+                <p class="card-body-copy text-slate-300/95">
+                    ${data.desc}
+                </p>
+                <ul class="space-y-3 pt-1">
+                    ${bulletsHtml}
+                </ul>
+            `;
+            lucide.createIcons();
+        }
+
+        function switchOsTab(tabKey) {
+            currentOsTab = tabKey;
+            document.querySelectorAll('.os-tab').forEach(btn => {
+                btn.classList.remove('bg-violet-600/80', 'text-white', 'shadow-md', 'shadow-violet-600/25');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-violet-600/80', 'text-white', 'shadow-md', 'shadow-violet-600/25');
+                activeBtn.classList.remove('text-slate-300');
+            }
+            renderOsTab();
+        }
+
+        function runOfflineAi(mode) {
+            const output = document.getElementById('ai-console-output');
+            if (!output) return;
+
+            const responses = {
+                office: `
+                    <div class="text-fuchsia-300">&gt; [Unusual AI Office] Generating Q4 Architecture Summary...</div>
+                    <div class="text-emerald-300">✓ Document created in 14ms (100% Offline)</div>
+                    <div class="text-slate-200 pl-2 border-l-2 border-fuchsia-400/50">
+                        "Executive Summary: Unusual OS kernel latency reduced by 42% via zero-copy IPC. Bilingual Arabic/English export synchronized."
+                    </div>
+                `,
+                code: `
+                    <div class="text-cyan-300">&gt; [Unusual AI Coder] Synthesizing C Kernel IPC Ring Buffer...</div>
+                    <div class="text-emerald-300">✓ Compiled & Verified (0 warnings)</div>
+                    <pre class="text-violet-200 text-[11px] overflow-x-auto">typedef struct { uint32_t pid; void* msg_ptr; size_t len; } uos_ipc_frame_t;
+int uos_send_fast(uos_ipc_frame_t* f) { return syscall(SYS_UOS_IPC, f); }</pre>
+                `,
+                nlp: `
+                    <div class="text-violet-300">&gt; [Unusual AI NLP] Bilingual Semantic Processing (EN ↔ AR)...</div>
+                    <div class="text-emerald-300">✓ Intent Extracted & Localized Offline</div>
+                    <div class="text-slate-200">EN: "Hardened micro-kernel with local neural inference."</div>
+                    <div class="text-cyan-200" dir="rtl">AR: "نواة مصغرة محصّنة مزودة بمحرك استدلال عصبي محلي."</div>
+                `
+            };
+
+            output.innerHTML = responses[mode] || '';
+        }
+
+        function renderAppsGrid() {
+            const grid = document.getElementById('apps-grid');
+            if (!grid) return;
+
+            const filtered = currentAppFilter === 'all' 
+                ? appsShowcase 
+                : appsShowcase.filter(item => item.category === currentAppFilter);
+
+            grid.innerHTML = filtered.map(app => {
+                const title = currentLang === 'ar' ? app.titleAr : app.titleEn;
+                const desc = currentLang === 'ar' ? app.descAr : app.descEn;
+                const starBadge = app.featured 
+                    ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30">★ FAVORITE</span>` 
+                    : '';
+
+                return `
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="w-11 h-11 rounded-2xl bg-${app.color}-500/20 border border-${app.color}-400/30 flex items-center justify-center text-${app.color}-300 group-hover:scale-110 transition-transform">
+                                    <i data-lucide="${app.icon}" class="w-5 h-5"></i>
+                                </div>
+                                ${starBadge}
+                            </div>
+                            <h3 class="font-display card-title-h3 text-white">${title}</h3>
+                            <p class="card-body-copy text-slate-300/90">${desc}</p>
+                        </div>
+                        <div class="pt-1">
+                            <span class="glass-pill px-3 py-1 rounded-lg text-xs font-mono text-slate-300">${app.tag}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterApps(category) {
+            currentAppFilter = category;
+            document.querySelectorAll('.app-filter').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-violet-600', 'to-cyan-500', 'text-white');
+                btn.classList.add('glass-pill', 'text-slate-200');
+            });
+            event.currentTarget.classList.add('bg-gradient-to-r', 'from-violet-600', 'to-cyan-500', 'text-white');
+            event.currentTarget.classList.remove('glass-pill', 'text-slate-200');
+            renderAppsGrid();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            const langLabel = document.getElementById('lang-label');
+            if (langLabel) {
+                langLabel.textContent = currentLang === 'en' ? 'العربية' : 'English';
+            }
+
+            // Update all static data-i18n nodes
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang] && i18n[currentLang][key]) {
+                    el.innerHTML = i18n[currentLang][key];
+                }
+            });
+
+            renderOsTab();
+            renderAppsGrid();
+            showToast(currentLang === 'ar' ? 'تم التبديل إلى اللغة العربية' : 'Switched to English');
+        }
+
+        // Clipboard Copy Helper (Uses execCommand fallback for iframe compatibility)
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Copied!');
+            } catch (err) {
+                showToast('Could not copy automatically');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Custom Glass Toast Notification
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'glass-window px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium text-cyan-200 flex items-center gap-2.5 shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // Subtle Cursor Spotlight Tracking
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('cursor-glow');
+            if (glow) {
+                glow.style.left = `${e.clientX}px`;
+                glow.style.top = `${e.clientY + window.scrollY}px`;
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderOsTab();
+            renderAppsGrid();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
